@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="calculator">
+        <form action="/calculate" method="post">
+            <input type="text" name="expression" class="display" value="{{ result or '' }}">
+            <div class="buttons">
+                <button type="button" class="btn btn-clear">C</button>
+                <button type="button" class="btn btn-op" value="/">/</button>
+                <button type="button" class="btn btn-op" value="*">*</button>
+                <button type="button" class="btn btn-op" value="-">-</button>
+                <button type="button" class="btn" value="7">7</button>
+                <button type="button" class="btn" value="8">8</button>
+                <button type="button" class="btn" value="9">9</button>
+                <button type="button" class="btn btn-op" value="+">+</button>
+                <button type="button" class="btn" value="4">4</button>
+                <button type="button" class="btn" value="5">5</button>
+                <button type="button" class="btn" value="6">6</button>
+                <button type="submit" class="btn btn-equal">=</button>
+                <button type="button" class="btn" value="1">1</button>
+                <button type="button" class="btn" value="2">2</button>
+                <button type="button" class="btn" value="3">3</button>
+                <button type="button" class="btn" value="0">0</button>
+                <button type="button" class="btn" value=".">.</button>
+            </div>
+        </form>
+    </div>
+    <script>
+        const display = document.querySelector('.display');
+        const buttons = document.querySelectorAll('.btn');
+        const clearBtn = document.querySelector('.btn-clear');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                if (button.value) {
+                    display.value += button.value;
+                }
+            });
+        });
+
+        clearBtn.addEventListener('click', () => {
+            display.value = '';
+        });
+    </script>
+</body>
+</html>
